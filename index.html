@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BF Tráfego Pago — Sites, Automação e Gestão de Tráfego</title>
+  <meta name="description" content="Especialista em tráfego pago, criação de sites e automação. Resultados reais, relatórios semanais e atendimento personalizado." />
+  <link rel="icon" href="assets/icone.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #0A1628;
+      --navy-mid:   #112240;
+      --blue:       #1D6FE8;
+      --blue-light: #3D8BF7;
+      --amber:      #F4A024;
+      --amber-lt:   #FFB84D;
+      --text:       #CDD5E0;
+      --text-lt:    #E8F0FE;
+      --white:      #FFFFFF;
+      --card:       #152032;
+      --border:     rgba(255,255,255,0.08);
+      --green:      #22c55e;
+      --r: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--text); line-height: 1.7; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo img { height: 38px; }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber) !important; color: var(--navy) !important;
+      padding: 8px 20px; border-radius: 8px; font-weight: 700 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--amber-lt) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text-lt); border-radius: 2px; }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 80% 30%, rgba(29,111,232,.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 45% at 15% 80%, rgba(244,160,36,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(29,111,232,.12); border: 1px solid rgba(29,111,232,.35);
+      color: var(--blue-light); font-size: .78rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 50px; margin-bottom: 22px;
+    }
+    .hero-badge svg { width: 13px; height: 13px; }
+    #hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800; color: var(--text-lt);
+      line-height: 1.2; margin-bottom: 18px;
+    }
+    #hero h1 span { color: var(--amber); }
+    #hero > .hero-content > p { font-size: 1.05rem; margin-bottom: 34px; max-width: 470px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amber); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .92rem;
+      padding: 13px 26px; border-radius: 10px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary svg { width: 16px; height: 16px; }
+    .btn-primary:hover { background: var(--amber-lt); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--text-lt);
+      font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: .92rem;
+      padding: 13px 26px; border-radius: 10px; text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .btn-secondary:hover { border-color: var(--blue-light); color: var(--blue-light); transform: translateY(-2px); }
+
+    /* ── DASHBOARD MOCKUP ────────────────────────── */
+    .hero-visual { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+    .mock-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; width: 100%; max-width: 440px;
+      box-shadow: 0 28px 72px rgba(0,0,0,.45);
+    }
+    .mock-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .mock-title { font-family: 'Montserrat', sans-serif; font-size: .88rem; font-weight: 700; color: var(--text-lt); display: block; }
+    .mock-sub { font-size: .74rem; color: var(--text); margin-top: 2px; display: block; }
+    .mock-live { display: flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 600; color: var(--green); white-space: nowrap; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .mock-metrics { display: grid; grid-template-columns: repeat(3,1fr); border-bottom: 1px solid var(--border); }
+    .mock-metric { padding: 16px 10px; text-align: center; border-right: 1px solid var(--border); }
+    .mock-metric:last-child { border-right: none; }
+    .mm-label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text); margin-bottom: 4px; }
+    .mm-value { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--text-lt); margin-bottom: 2px; }
+    .mm-change { display: block; font-size: .71rem; font-weight: 600; }
+    .mm-up   { color: var(--green); }
+    .mm-down { color: #6EE7B7; }
+
+    .mock-chart { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .chart-lbl { font-size: .69rem; color: var(--text); margin-bottom: 10px; display: block; }
+    .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 60px; margin-bottom: 6px; }
+    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .cbar {
+      width: 100%; border-radius: 3px 3px 0 0;
+      background: var(--blue); height: 0;
+      animation: growBar 1.2s cubic-bezier(.22,.61,.36,1) forwards;
+      animation-delay: var(--d, 0s);
+    }
+    .cbar.hi { background: var(--amber); }
+    @keyframes growBar { from{height:0} to{height:var(--h)} }
+    .bar-day { font-size: .62rem; color: rgba(205,213,224,.45); }
+
+    .mock-footer {
+      padding: 12px 20px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .mock-plat {
+      font-size: .71rem; font-weight: 600; color: var(--text);
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 50px;
+    }
+    .mock-ok { font-size: .71rem; color: var(--green); font-weight: 600; margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .mock-ok svg { width: 12px; height: 12px; }
+
+    .mock-card-sm {
+      background: var(--navy-mid); border: 1px solid rgba(29,111,232,.22);
+      border-radius: 12px; padding: 13px 17px;
+      width: calc(100% - 36px); max-width: 390px;
+      margin-top: -1px; margin-left: 18px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.3);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mcs-icon { width: 34px; height: 34px; background: rgba(29,111,232,.14); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mcs-icon svg { width: 17px; height: 17px; color: var(--blue-light); }
+    .mcs-text strong { display: block; font-size: .81rem; font-weight: 700; color: var(--text-lt); margin-bottom: 5px; }
+    .mcs-pixels { display: flex; gap: 6px; flex-wrap: wrap; }
+    .px-tag { font-size: .67rem; font-weight: 600; color: var(--green); background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.22); padding: 2px 8px; border-radius: 50px; }
+
+    /* ── SECTION COMMONS ─────────────────────────── */
+    section { padding: 90px 5%; }
+    .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
+    h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: var(--text-lt); margin-bottom: 14px; line-height: 1.3; }
+    h2 span { color: var(--amber); }
+    .section-desc { font-size: .97rem; max-width: 540px; margin-bottom: 50px; }
+
+    /* ── SERVIÇOS ─────────────────────────────────── */
+    #servicos { background: var(--navy-mid); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 28px 24px;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(29,111,232,.3); }
+    .card-icon {
+      width: 46px; height: 46px; background: rgba(29,111,232,.1);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 17px;
+    }
+    .card-icon svg { width: 21px; height: 21px; color: var(--blue-light); }
+    .card-icon.amber { background: rgba(244,160,36,.1); }
+    .card-icon.amber svg { color: var(--amber); }
+    .card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.03rem; font-weight: 700; color: var(--text-lt); margin-bottom: 9px; }
+    .card p { font-size: .89rem; line-height: 1.65; }
+    .card ul { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .card ul li { font-size: .85rem; display: flex; align-items: center; gap: 8px; }
+    .card ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+
+    /* ── DIFERENCIAIS ─────────────────────────────── */
+    .dif-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .dif {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 24px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color .2s;
+    }
+    .dif:hover { border-color: rgba(244,160,36,.3); }
+    .dif-icon { width: 40px; height: 40px; background: rgba(244,160,36,.1); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dif-icon svg { width: 19px; height: 19px; color: var(--amber); }
+    .dif h4 { font-family: 'Montserrat', sans-serif; font-size: .96rem; font-weight: 700; color: var(--text-lt); margin-bottom: 5px; }
+    .dif p { font-size: .86rem; line-height: 1.6; }
+
+    /* ── CASES ────────────────────────────────────── */
+    #cases { background: var(--navy-mid); }
+    .cases-tabs { display: flex; gap: 8px; margin-bottom: 30px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: .87rem; font-weight: 500; padding: 7px 16px;
+      border-radius: 8px; cursor: pointer; transition: all .2s;
+    }
+    .tab-btn:hover, .tab-btn.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+    .case-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .2s, border-color .2s;
+    }
+    .case-card:hover { transform: translateY(-4px); border-color: rgba(29,111,232,.3); }
+
+    /* visual header */
+    .cv {
+      height: 128px; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .cv::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .cv svg.bg { width: 82px; height: 82px; opacity: .12; color: white; }
+    .cv .badge {
+      position: absolute; top: 12px; right: 12px;
+      font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 50px;
+    }
+    .cv-t { background: linear-gradient(135deg, #0c1e3d, #1a3560); }
+    .cv-s { background: linear-gradient(135deg, #1e1408, #3a2510); }
+    .cv-a { background: linear-gradient(135deg, #091e18, #0d3528); }
+    .bt { background: rgba(29,111,232,.18); color: #7BB8FF; border: 1px solid rgba(29,111,232,.35); }
+    .bs { background: rgba(244,160,36,.14); color: var(--amber-lt); border: 1px solid rgba(244,160,36,.3); }
+    .ba { background: rgba(52,211,153,.14); color: #6EE7B7; border: 1px solid rgba(52,211,153,.3); }
+
+    .case-body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+    .case-body h3 { font-family: 'Montserrat', sans-serif; font-size: .98rem; font-weight: 700; color: var(--text-lt); margin-bottom: 8px; }
+    .case-body p { font-size: .87rem; line-height: 1.62; margin-bottom: 15px; flex: 1; }
+    .case-metrics { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 17px; }
+    .metric { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
+    .metric strong { display: block; font-family: 'Montserrat', sans-serif; font-size: .93rem; font-weight: 800; color: var(--amber); }
+    .metric span { font-size: .69rem; color: var(--text); }
+
+    .case-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: .84rem; font-weight: 600;
+      padding: 9px 15px; border-radius: 8px;
+      text-decoration: none; transition: all .2s;
+      border: 1px solid var(--border); color: var(--text-lt);
+      align-self: flex-start;
+    }
+    .case-btn svg { width: 14px; height: 14px; }
+    .case-btn:hover { border-color: var(--blue-light); color: var(--blue-light); transform: translateX(2px); }
+    .case-btn.amber { border-color: rgba(244,160,36,.3); color: var(--amber); }
+    .case-btn.amber:hover { border-color: var(--amber); background: rgba(244,160,36,.07); }
+
+    /* ── PLATAFORMAS ──────────────────────────────── */
+    #plataformas { text-align: center; }
+    .plat-grid { display: flex; flex-wrap: wrap; gap: 11px; justify-content: center; }
+    .plat-badge {
+      background: var(--card); border: 1px solid var(--border); border-radius: 50px;
+      padding: 10px 20px; font-size: .87rem; font-weight: 600; color: var(--text-lt);
+      display: flex; align-items: center; gap: 8px;
+      transition: border-color .2s, transform .15s;
+    }
+    .plat-badge:hover { border-color: rgba(29,111,232,.4); transform: translateY(-2px); }
+    .pdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── CONTATO ──────────────────────────────────── */
+    #contato { background: var(--navy-mid); }
+    .contato-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .contato-info p { margin-bottom: 26px; font-size: .97rem; }
+    .contato-links { display: flex; flex-direction: column; gap: 13px; }
+    .c-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--r);
+      text-decoration: none; transition: border-color .2s, transform .15s;
+    }
+    .c-link:hover { border-color: var(--amber); transform: translateX(4px); }
+    .c-link-icon { width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .c-link-icon svg { width: 19px; height: 19px; }
+    .ci-w { background: rgba(37,211,102,.12); } .ci-w svg { color: #25D366; }
+    .ci-e { background: rgba(29,111,232,.12); } .ci-e svg { color: var(--blue-light); }
+    .c-link-text strong { display: block; font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text); margin-bottom: 2px; }
+    .c-link-text span { font-size: .91rem; color: var(--text-lt); font-weight: 500; }
+
+    .c-form { display: flex; flex-direction: column; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg label { font-size: .76rem; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: .06em; }
+    .fg input, .fg textarea, .fg select {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 15px; color: var(--text-lt);
+      font-family: 'Inter', sans-serif; font-size: .92rem; outline: none;
+      transition: border-color .2s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--blue); }
+    .fg select option { background: var(--navy-mid); }
+    .fg textarea { resize: vertical; min-height: 105px; }
+    .btn-form {
+      background: var(--amber); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .95rem;
+      padding: 13px; border: none; border-radius: 10px; cursor: pointer;
+      transition: background .2s, transform .15s; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-form svg { width: 16px; height: 16px; }
+    .btn-form:hover { background: var(--amber-lt); transform: translateY(-2px); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #060F1E; border-top: 1px solid var(--border);
+      padding: 30px 5%; display: flex;
+      align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    footer img { height: 30px; opacity: .8; }
+    footer p { font-size: .81rem; color: rgba(205,213,224,.4); }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { font-size: .81rem; color: rgba(205,213,224,.4); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVO ───────────────────────────────── */
+    @media (max-width: 920px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding: 70px 5%; }
+      .hero-visual { display: none; }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      nav ul.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 68px; left: 0; right: 0;
+        background: var(--navy-mid); padding: 20px 5%; gap: 16px;
+        border-bottom: 1px solid var(--border); z-index: 99;
+      }
+      .contato-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────── -->
+<nav>
+  <a class="logo" href="#hero"><img src="assets/logo.png" alt="BF Tráfego Pago" /></a>
+  <ul id="nav-menu">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#plataformas">Plataformas</a></li>
+    <li><a href="#contato" class="nav-cta">Falar comigo</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i data-lucide="zap"></i>
+      Especialista em Tráfego Pago &amp; Performance
+    </div>
+    <h1>Tráfego que gera <span>resultado de verdade</span></h1>
+    <p>Sites profissionais, automações e gestão estratégica de mídia paga. Atendimento personalizado, relatórios semanais e foco total em performance.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-primary">
+        <i data-lucide="phone"></i> Solicitar proposta
+      </a>
+      <a href="#cases" class="btn-secondary">Ver projetos</a>
+    </div>
+  </div>
+
+  <!-- Dashboard mockup -->
+  <div class="hero-visual">
+    <div class="mock-card">
+      <div class="mock-header">
+        <div>
+          <span class="mock-title">Relatório Semanal</span>
+          <span class="mock-sub">12–18 Nov · Meta Ads + Google Ads</span>
+        </div>
+        <span class="mock-live"><span class="live-dot"></span>Ao vivo</span>
+      </div>
+
+      <div class="mock-metrics">
+        <div class="mock-metric">
+          <span class="mm-label">ROAS</span>
+          <span class="mm-value">4.8×</span>
+          <span class="mm-change mm-up">↑ 23%</span>
+        </div>
+        <div class="mock-metric">
+          <span class="mm-label">CPA</span>
+          <span class="mm-value">R$&nbsp;38</span>
+          <span class="mm-change mm-down">↓ 31%</span>
+        </div>
+        <div class="mock-metric">
+          <span class="mm-label">Conversões</span>
+          <span class="mm-value">312</span>
+          <span class="mm-change mm-up">↑ 47%</span>
+        </div>
+      </div>
+
+      <div class="mock-chart">
+        <span class="chart-lbl">Conversões por dia</span>
+        <div class="chart-bars">
+          <div class="bar-wrap"><div class="cbar" style="--h:52%;--d:.1s"></div><span class="bar-day">Seg</span></div>
+          <div class="bar-wrap"><div class="cbar" style="--h:38%;--d:.2s"></div><span class="bar-day">Ter</span></div>
+          <div class="bar-wrap"><div class="cbar" style="--h:70%;--d:.3s"></div><span class="bar-day">Qua</span></div>
+          <div class="bar-wrap"><div class="cbar hi" style="--h:88%;--d:.4s"></div><span class="bar-day">Qui</span></div>
+          <div class="bar-wrap"><div class="cbar" style="--h:63%;--d:.5s"></div><span class="bar-day">Sex</span></div>
+          <div class="bar-wrap"><div class="cbar" style="--h:44%;--d:.6s"></div><span class="bar-day">Sáb</span></div>
+          <div class="bar-wrap"><div class="cbar hi" style="--h:78%;--d:.7s"></div><span class="bar-day">Dom</span></div>
+        </div>
+      </div>
+
+      <div class="mock-footer">
+        <span class="mock-plat">Meta</span>
+        <span class="mock-plat">Google</span>
+        <span class="mock-plat">LinkedIn</span>
+        <span class="mock-ok"><i data-lucide="check-circle"></i> 4 pixels ativos</span>
+      </div>
+    </div>
+
+    <div class="mock-card-sm">
+      <div class="mcs-icon"><i data-lucide="target"></i></div>
+      <div class="mcs-text">
+        <strong>Rastreamento configurado</strong>
+        <div class="mcs-pixels">
+          <span class="px-tag">Meta Pixel ✓</span>
+          <span class="px-tag">Google Tag ✓</span>
+          <span class="px-tag">GTM ✓</span>
+          <span class="px-tag">TikTok Pixel ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVIÇOS ───────────────────────────────── -->
+<section id="servicos">
+  <div class="section-label">O que eu faço</div>
+  <h2>Serviços <span>completos</span> para o seu negócio</h2>
+  <p class="section-desc">Do site ao anúncio, da automação ao rastreamento — uma só profissional cuidando de tudo com estratégia e atenção.</p>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-icon"><i data-lucide="globe"></i></div>
+      <h3>Criação de Sites</h3>
+      <p>Sites modernos, rápidos e otimizados para SEO e conversão — do layout à publicação.</p>
+      <ul>
+        <li>Design responsivo (mobile e desktop)</li>
+        <li>SEO técnico e on-page</li>
+        <li>Integração com Analytics e GTM</li>
+        <li>Landing pages e sites institucionais</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><i data-lucide="zap"></i></div>
+      <h3>Automação &amp; Planilhas</h3>
+      <p>Processos automatizados com Google Apps Script para economizar tempo e eliminar erros operacionais.</p>
+      <ul>
+        <li>Controle automático de gastos de mídia</li>
+        <li>Relatórios gerados automaticamente</li>
+        <li>Planilhas de gestão personalizadas</li>
+        <li>Integrações entre plataformas</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-icon"><i data-lucide="trending-up"></i></div>
+      <h3>Gestão de Tráfego Pago</h3>
+      <p>Campanhas estratégicas nas principais plataformas, com acompanhamento próximo e otimização constante.</p>
+      <ul>
+        <li>Meta Ads, Google Ads, TikTok Ads</li>
+        <li>LinkedIn Ads e Globo Ads</li>
+        <li>Relatórios semanais detalhados</li>
+        <li>Foco em ROAS e redução de CPA</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-icon amber"><i data-lucide="target"></i></div>
+      <h3>Rastreamento &amp; Analytics</h3>
+      <p>Sem rastreamento correto, todo investimento em anúncios fica no escuro. Configuro e valido cada pixel e evento.</p>
+      <ul>
+        <li>Meta Pixel e Google Tag</li>
+        <li>Google Tag Manager (GTM)</li>
+        <li>LinkedIn Insight Tag e TikTok Pixel</li>
+        <li>Google Analytics 4 e eventos de conversão</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── DIFERENCIAIS ───────────────────────────── -->
+<section id="diferenciais">
+  <div class="section-label">Por que me escolher</div>
+  <h2>Mais do que anúncios — <span>parceria de verdade</span></h2>
+  <p class="section-desc">Cada cliente recebe atenção individualizada, estratégia pensada para o negócio e transparência total nos resultados.</p>
+  <div class="dif-grid">
+
+    <div class="dif">
+      <div class="dif-icon"><i data-lucide="bar-chart-2"></i></div>
+      <div>
+        <h4>Foco em Resultados</h4>
+        <p>Cada decisão é orientada por dados. Campanhas otimizadas continuamente para maximizar retorno e eliminar desperdício de verba.</p>
+      </div>
+    </div>
+
+    <div class="dif">
+      <div class="dif-icon"><i data-lucide="users"></i></div>
+      <div>
+        <h4>Atendimento Personalizado</h4>
+        <p>Você fala diretamente comigo, a especialista dedicada ao seu projeto — sem intermediários, sem respostas prontas.</p>
+      </div>
+    </div>
+
+    <div class="dif">
+      <div class="dif-icon"><i data-lucide="file-text"></i></div>
+      <div>
+        <h4>Relatórios Semanais</h4>
+        <p>Toda semana você recebe um relatório claro com o desempenho das campanhas, análise e próximos passos.</p>
+      </div>
+    </div>
+
+    <div class="dif">
+      <div class="dif-icon"><i data-lucide="layers"></i></div>
+      <div>
+        <h4>Visão 360° do Marketing</h4>
+        <p>Integro tráfego, site, rastreamento e automações — uma visão completa que serviços isolados não conseguem entregar.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CASES ──────────────────────────────────── -->
+<section id="cases">
+  <div class="section-label">Portfólio</div>
+  <h2>Projetos <span>realizados</span></h2>
+  <p class="section-desc">Resultados reais para clientes reais — em tráfego pago, criação de sites e automações.</p>
+
+  <div class="cases-tabs">
+    <button class="tab-btn active" onclick="filterCases(this,'todos')">Todos</button>
+    <button class="tab-btn" onclick="filterCases(this,'trafego')">Tráfego Pago</button>
+    <button class="tab-btn" onclick="filterCases(this,'site')">Sites</button>
+    <button class="tab-btn" onclick="filterCases(this,'auto')">Automações</button>
+  </div>
+
+  <div class="cases-grid">
+
+    <!-- Tráfego -->
+    <div class="case-card" data-cat="trafego">
+      <div class="cv cv-t">
+        <i data-lucide="trending-up" class="bg"></i>
+        <span class="badge bt">Tráfego Pago</span>
+      </div>
+      <div class="case-body">
+        <h3>IDP — Instituto de Direito Público</h3>
+        <p>Gestão estratégica de campanhas para uma das principais instituições de ensino jurídico do país. Funil completo — do reconhecimento à matrícula — segmentado por perfil de aluno em três plataformas simultâneas.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>3 plataformas</strong><span>Meta · Google · LinkedIn</span></div>
+          <div class="metric"><strong>Pós + Extensão</strong><span>Múltiplos cursos</span></div>
+          <div class="metric"><strong>Funil completo</strong><span>Topo ao fechamento</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20IDP." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Ver case completo
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="trafego">
+      <div class="cv cv-t">
+        <i data-lucide="trending-up" class="bg"></i>
+        <span class="badge bt">Tráfego Pago</span>
+      </div>
+      <div class="case-body">
+        <h3>Sítio Geranium</h3>
+        <p>Estratégia de tráfego para espaço campestre de eventos e hospedagem. Campanhas de reconhecimento de marca e conversão de reservas para casamentos, eventos corporativos e fins de semana.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>Meta Ads</strong><span>Instagram + Facebook</span></div>
+          <div class="metric"><strong>Google Ads</strong><span>Busca + Display</span></div>
+          <div class="metric"><strong>Eventos + Hosp.</strong><span>2 frentes</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20Sítio%20Geranium." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Ver case completo
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="trafego">
+      <div class="cv cv-t">
+        <i data-lucide="trending-up" class="bg"></i>
+        <span class="badge bt">Tráfego Pago</span>
+      </div>
+      <div class="case-body">
+        <h3>Vert Café</h3>
+        <p>Campanhas locais para cafeteria com foco em atrair público da região, aumentar o movimento na loja e construir comunidade em torno da marca no Instagram e Facebook.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>Meta Ads</strong><span>Instagram + Facebook</span></div>
+          <div class="metric"><strong>Raio local</strong><span>Segmentação geo</span></div>
+          <div class="metric"><strong>↑ Movimento</strong><span>Visitas à loja</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20Vert%20Café." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Ver case completo
+        </a>
+      </div>
+    </div>
+
+    <!-- Sites -->
+    <div class="case-card" data-cat="site">
+      <div class="cv cv-s">
+        <i data-lucide="globe" class="bg"></i>
+        <span class="badge bs">Site</span>
+      </div>
+      <div class="case-body">
+        <h3>Hotel Salute</h3>
+        <p>Site para rede hoteleira em Taguatinga/DF com motor de reservas integrado, páginas dedicadas para empresas e mensalistas.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>4 páginas</strong><span>Site completo</span></div>
+          <div class="metric"><strong>HBook</strong><span>Reservas online</span></div>
+        </div>
+        <a href="https://hotelsalute.com.br/" target="_blank" class="case-btn amber">
+          <i data-lucide="external-link"></i> Ver site
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="site">
+      <div class="cv cv-s">
+        <i data-lucide="globe" class="bg"></i>
+        <span class="badge bs">Site</span>
+      </div>
+      <div class="case-body">
+        <h3>Sleep Hotéis</h3>
+        <p>Site para rede hoteleira com foco em grupos — empresas, igrejas e excursões — e blog SEO para captação orgânica.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>6 páginas</strong><span>+ blog SEO</span></div>
+          <div class="metric"><strong>B2B</strong><span>Foco em grupos</span></div>
+        </div>
+        <a href="http://sleephoteis.com.br/" target="_blank" class="case-btn amber">
+          <i data-lucide="external-link"></i> Ver site
+        </a>
+      </div>
+    </div>
+
+    <!-- Automações -->
+    <div class="case-card" data-cat="auto">
+      <div class="cv cv-a">
+        <i data-lucide="zap" class="bg"></i>
+        <span class="badge ba">Automação</span>
+      </div>
+      <div class="case-body">
+        <h3>Automação Mídia Paga</h3>
+        <p>Script em Google Apps Script que consolida automaticamente os gastos de Meta Ads, Google Ads e LinkedIn Ads em uma planilha de controle.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>3 plataformas</strong><span>Integradas</span></div>
+          <div class="metric"><strong>100% auto</strong><span>Zero entrada manual</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Tenho%20interesse%20em%20uma%20demo%20da%20Automação%20de%20Mídia%20Paga." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Solicitar demo
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="auto">
+      <div class="cv cv-a">
+        <i data-lucide="zap" class="bg"></i>
+        <span class="badge ba">Automação</span>
+      </div>
+      <div class="case-body">
+        <h3>Planilha Vale Transporte</h3>
+        <p>Planilha inteligente para controle e cálculo automatizado de vale transporte, eliminando erros e retrabalho operacional.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>Apps Script</strong><span>Automatizado</span></div>
+          <div class="metric"><strong>↓ Erros</strong><span>Cálculo preciso</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Tenho%20interesse%20em%20uma%20demo%20da%20Planilha%20de%20Vale%20Transporte." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Solicitar demo
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="auto">
+      <div class="cv cv-a">
+        <i data-lucide="zap" class="bg"></i>
+        <span class="badge ba">Automação</span>
+      </div>
+      <div class="case-body">
+        <h3>Planilha de Premiação</h3>
+        <p>Sistema de cálculo e controle de premiações com regras configuráveis e relatório final gerado automaticamente.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>Apps Script</strong><span>Automatizado</span></div>
+          <div class="metric"><strong>Relatório auto</strong><span>Gerado no clique</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Tenho%20interesse%20em%20uma%20demo%20da%20Planilha%20de%20Premiação." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Solicitar demo
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PLATAFORMAS ────────────────────────────── -->
+<section id="plataformas">
+  <div class="section-label">Ferramentas</div>
+  <h2>Plataformas que <span>domino</span></h2>
+  <p class="section-desc" style="margin-bottom:40px;margin-left:auto;margin-right:auto;text-align:center;">
+    Experiente nas principais ferramentas de mídia, análise e rastreamento do mercado.
+  </p>
+  <div class="plat-grid">
+    <div class="plat-badge"><span class="pdot" style="background:#1877F2"></span>Meta Ads</div>
+    <div class="plat-badge"><span class="pdot" style="background:#4285F4"></span>Google Ads</div>
+    <div class="plat-badge"><span class="pdot" style="background:#0A66C2"></span>LinkedIn Ads</div>
+    <div class="plat-badge"><span class="pdot" style="background:#EE0000"></span>Globo Ads</div>
+    <div class="plat-badge"><span class="pdot" style="background:#FF0050"></span>TikTok Ads</div>
+    <div class="plat-badge"><span class="pdot" style="background:#E37400"></span>Google Analytics 4</div>
+    <div class="plat-badge"><span class="pdot" style="background:#246FDB"></span>Google Tag Manager</div>
+  </div>
+</section>
+
+<!-- ── CONTATO ────────────────────────────────── -->
+<section id="contato">
+  <div class="section-label">Vamos conversar</div>
+  <h2>Pronto para <span>crescer juntos?</span></h2>
+  <div class="contato-wrap">
+
+    <div class="contato-info">
+      <p>Me conta sobre seu projeto e eu te envio uma proposta personalizada. Respondo em até 24 horas.</p>
+      <div class="contato-links">
+        <a href="https://wa.me/5561984901520" target="_blank" class="c-link">
+          <div class="c-link-icon ci-w"><i data-lucide="message-circle"></i></div>
+          <div class="c-link-text">
+            <strong>WhatsApp</strong>
+            <span>(61) 98490-1520</span>
+          </div>
+        </a>
+        <a href="mailto:brunardf72@gmail.com" class="c-link">
+          <div class="c-link-icon ci-e"><i data-lucide="mail"></i></div>
+          <div class="c-link-text">
+            <strong>E-mail</strong>
+            <span>brunardf72@gmail.com</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <form class="c-form" onsubmit="handleForm(event)">
+      <div class="form-row">
+        <div class="fg">
+          <label>Nome</label>
+          <input type="text" name="nome" placeholder="Seu nome" required />
+        </div>
+        <div class="fg">
+          <label>WhatsApp</label>
+          <input type="tel" name="whats" placeholder="(00) 00000-0000" required />
+        </div>
+      </div>
+      <div class="fg">
+        <label>Serviço de interesse</label>
+        <select name="servico" required>
+          <option value="" disabled selected>Selecione um serviço</option>
+          <option>Gestão de Tráfego Pago</option>
+          <option>Criação de Site</option>
+          <option>Rastreamento &amp; Analytics</option>
+          <option>Automação / Planilha</option>
+          <option>Pacote completo</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Mensagem</label>
+        <textarea name="msg" placeholder="Conte um pouco sobre seu negócio e o que você precisa..."></textarea>
+      </div>
+      <button type="submit" class="btn-form">
+        <i data-lucide="send"></i> Enviar pelo WhatsApp
+      </button>
+    </form>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <img src="assets/logo.png" alt="BF Tráfego Pago" />
+  <p id="copy">© 2026 BF Tráfego Pago — Todos os direitos reservados</p>
+  <div class="footer-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#cases">Portfólio</a>
+    <a href="#contato">Contato</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  lucide.createIcons();
+
+  function filterCases(btn, cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.case-card').forEach(c => {
+      c.style.display = (cat === 'todos' || c.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  function handleForm(e) {
+    e.preventDefault();
+    const f = e.target;
+    const nome    = f.nome.value.trim();
+    const whats   = f.whats.value.trim();
+    const servico = f.servico.value;
+    const msg     = f.msg.value.trim();
+    const text = `Olá! Meu nome é ${nome} (${whats}).\n\nTenho interesse em: *${servico}*.\n\n${msg}`.trim();
+    window.open('https://wa.me/5561984901520?text=' + encodeURIComponent(text), '_blank');
+  }
+</script>
+</body>
+</html>
