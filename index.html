@@ -38,7 +38,13 @@
       display: flex; align-items: center; justify-content: space-between;
       height: 68px;
     }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .logo img { height: 38px; }
+    .logo-name {
+      font-family: 'Montserrat', sans-serif; font-size: .95rem; font-weight: 700;
+      color: var(--text-lt); letter-spacing: .01em; white-space: nowrap;
+    }
+    .logo-name span { color: var(--amber); }
     nav ul { list-style: none; display: flex; gap: 32px; }
     nav ul a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color .2s; }
     nav ul a:hover { color: var(--amber); }
@@ -106,6 +112,59 @@
     }
     .btn-secondary:hover { border-color: var(--blue-light); color: var(--blue-light); transform: translateY(-2px); }
 
+    /* ── APP FRAME (hero visual) ─────────────────── */
+    .app-frame {
+      width: 100%; max-width: 520px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0,0,0,.55);
+    }
+    .app-bar {
+      padding: 11px 16px; border-bottom: 1px solid var(--border);
+      background: var(--navy-mid);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .app-dots { display: flex; gap: 6px; }
+    .app-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .app-dots span:nth-child(1) { background: #ff5f57; }
+    .app-dots span:nth-child(2) { background: #febc2e; }
+    .app-dots span:nth-child(3) { background: #28c840; }
+    .app-bar-title {
+      flex: 1; text-align: center;
+      font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 700; color: var(--text-lt);
+    }
+    .app-bar-title em { color: var(--amber); font-style: normal; }
+    .app-bar-live { display: flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 600; color: var(--green); }
+    .app-screen img { width: 100%; display: block; }
+
+    /* ── SOBRE STATS ─────────────────────────────── */
+    .sobre-stats {
+      display: flex; gap: 0; flex-wrap: wrap;
+      padding: 16px 20px; margin: 18px 0 20px;
+      background: rgba(29,111,232,.06); border: 1px solid rgba(29,111,232,.15);
+      border-radius: 12px;
+    }
+    .sobre-stat { flex: 1; min-width: 110px; padding: 4px 12px; border-right: 1px solid rgba(29,111,232,.15); }
+    .sobre-stat:first-child { padding-left: 0; }
+    .sobre-stat:last-child { border-right: none; }
+    .sobre-stat strong {
+      display: block; font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem; font-weight: 800; color: var(--amber); line-height: 1.2; margin-bottom: 3px;
+    }
+    .sobre-stat span { font-size: .76rem; color: var(--text); }
+
+    /* ── LOGOS NOS CASES ──────────────────────────── */
+    .cases-clientes {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 22px; padding: 12px 16px;
+      background: rgba(255,255,255,.02); border: 1px solid var(--border);
+      border-radius: 10px; flex-wrap: wrap;
+    }
+    .cc-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+    .cc-logos { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cc-logo { background: rgba(255,255,255,.92); border-radius: 6px; padding: 4px 9px; height: 36px; display: flex; align-items: center; justify-content: center; }
+    .cc-logo img { height: 22px; max-width: 68px; object-fit: contain; }
+
     /* ── DASHBOARD MOCKUP ────────────────────────── */
     .hero-visual { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
     .mock-card {
@@ -172,7 +231,7 @@
     .px-tag { font-size: .67rem; font-weight: 600; color: var(--green); background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.22); padding: 2px 8px; border-radius: 50px; }
 
     /* ── SECTION COMMONS ─────────────────────────── */
-    section { padding: 90px 5%; }
+    section { padding: 70px 5%; }
     .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 10px; }
     h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: var(--text-lt); margin-bottom: 14px; line-height: 1.3; }
     h2 span { color: var(--amber); }
@@ -258,7 +317,13 @@
     .ba { background: rgba(52,211,153,.14); color: #6EE7B7; border: 1px solid rgba(52,211,153,.3); }
 
     .case-body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; }
-    .case-body h3 { font-family: 'Montserrat', sans-serif; font-size: .98rem; font-weight: 700; color: var(--text-lt); margin-bottom: 8px; }
+    .case-body h3 { font-family: 'Montserrat', sans-serif; font-size: .98rem; font-weight: 700; color: var(--text-lt); margin-bottom: 0; }
+    .case-title { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .case-client-logo {
+      width: 38px; height: 38px; border-radius: 50%;
+      object-fit: cover; object-position: center;
+      flex-shrink: 0; border: 2px solid rgba(255,255,255,.12);
+    }
     .case-body p { font-size: .87rem; line-height: 1.62; margin-bottom: 15px; flex: 1; }
     .case-metrics { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 17px; }
     .metric { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; text-align: center; }
@@ -332,6 +397,100 @@
     .btn-form svg { width: 16px; height: 16px; }
     .btn-form:hover { background: var(--amber-lt); transform: translateY(-2px); }
 
+    /* ── SOBRE ───────────────────────────────────── */
+    #sobre { background: var(--navy); }
+    .sobre-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .sobre-foto {
+      width: 220px; height: 220px; border-radius: 50%;
+      object-fit: cover; object-position: top center;
+      border: 3px solid rgba(29,111,232,.35);
+      box-shadow: 0 16px 48px rgba(0,0,0,.45);
+      flex-shrink: 0;
+    }
+    .sobre-content .section-label { margin-bottom: 10px; }
+    .sobre-content h2 { margin-bottom: 16px; }
+    .sobre-content > p { font-size: .97rem; margin-bottom: 22px; max-width: 520px; }
+    .sobre-tags { display: flex; gap: 9px; flex-wrap: wrap; }
+    .stag {
+      font-size: .78rem; font-weight: 600; color: var(--blue-light);
+      background: rgba(29,111,232,.1); border: 1px solid rgba(29,111,232,.25);
+      padding: 5px 13px; border-radius: 50px;
+    }
+
+    /* ── CLIENTES ─────────────────────────────────── */
+    #clientes { padding: 52px 5%; background: var(--navy-mid); text-align: center; }
+    .clientes-label { font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text); margin-bottom: 28px; }
+    .clientes-strip { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .cliente-logo {
+      background: rgba(255,255,255,.92); border-radius: 10px;
+      padding: 10px 20px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .cliente-logo:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .cliente-logo img { height: 38px; max-width: 130px; object-fit: contain; }
+
+    /* ── DEPOIMENTOS ─────────────────────────────── */
+    #depoimentos { background: var(--navy-mid); }
+    .dep-wrap { max-width: 700px; margin: 0 auto; }
+    .dep-card {
+      background: var(--card); border: 1px solid rgba(244,160,36,.2);
+      border-radius: var(--r); padding: 36px 36px 28px;
+      position: relative;
+    }
+    .dep-quote {
+      font-size: 4rem; line-height: 1; color: var(--amber);
+      opacity: .2; position: absolute; top: 14px; left: 26px;
+      font-family: Georgia, serif; pointer-events: none;
+    }
+    .dep-text {
+      font-size: 1.02rem; line-height: 1.75; color: var(--text-lt);
+      margin-bottom: 24px; margin-top: 8px;
+      font-style: italic;
+    }
+    .dep-author { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .dep-logo {
+      width: 52px; height: 52px; border-radius: 50%;
+      object-fit: cover; object-position: center;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,.12);
+    }
+    .dep-info strong { display: block; font-size: .9rem; font-weight: 700; color: var(--text-lt); }
+    .dep-info span { font-size: .79rem; color: var(--text); }
+
+    /* pílula de logo do cliente no header do case */
+    .cv-brand {
+      position: absolute; bottom: 10px; left: 12px; z-index: 2;
+      background: rgba(255,255,255,.92); border-radius: 6px;
+      padding: 3px 9px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cv-brand img { height: 17px; max-width: 68px; object-fit: contain; }
+
+    /* ── CV com imagem ────────────────────────────── */
+    .cv-img {
+      height: 128px; position: relative; overflow: hidden;
+      background: var(--navy);
+    }
+    .cv-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .cv-img img.blur-data { filter: brightness(0.18) saturate(0.6); }
+    .cv-img::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 36px;
+      background: linear-gradient(transparent, var(--card));
+      pointer-events: none;
+    }
+    .cv-img .badge {
+      position: absolute; top: 12px; right: 12px;
+      font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 50px;
+    }
+
     /* ── FOOTER ───────────────────────────────────── */
     footer {
       background: #060F1E; border-top: 1px solid var(--border);
@@ -350,6 +509,11 @@
       #hero { grid-template-columns: 1fr; min-height: auto; padding: 70px 5%; }
       .hero-visual { display: none; }
     }
+    @media (max-width: 920px) {
+      .sobre-wrap { grid-template-columns: 1fr; text-align: center; }
+      .sobre-foto { width: 170px; height: 170px; margin: 0 auto; }
+      .sobre-tags { justify-content: center; }
+    }
     @media (max-width: 768px) {
       nav ul { display: none; }
       .hamburger { display: flex; }
@@ -362,6 +526,30 @@
       .contato-wrap { grid-template-columns: 1fr; gap: 32px; }
       .form-row { grid-template-columns: 1fr; }
       footer { flex-direction: column; align-items: flex-start; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .dep-wrap { max-width: 100%; }
+      .dep-card { padding: 28px 22px 22px; }
+      #plataformas .section-desc { text-align: left; margin-left: 0; margin-right: 0; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 52px 5%; }
+      #hero { padding: 48px 5%; }
+      #hero h1 { font-size: 1.9rem; }
+      #hero > .hero-content > p { font-size: .95rem; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .dif-grid { grid-template-columns: 1fr; }
+      .sobre-stats { flex-direction: column; gap: 10px; }
+      .sobre-stat { border-right: none; border-bottom: 1px solid rgba(29,111,232,.15); padding: 8px 0; }
+      .sobre-stat:last-child { border-bottom: none; }
+      .mock-metrics { grid-template-columns: 1fr 1fr; }
+      h2 { font-size: 1.6rem; }
+      .dep-text { font-size: .92rem; }
+      .case-metrics { gap: 6px; }
+      .metric { padding: 6px 10px; }
+      footer { gap: 12px; }
+      .footer-links { gap: 14px; }
     }
   </style>
 </head>
@@ -369,8 +557,12 @@
 
 <!-- ── NAV ─────────────────────────────────────── -->
 <nav>
-  <a class="logo" href="#hero"><img src="assets/logo.png" alt="BF Tráfego Pago" /></a>
+  <a class="logo" href="#hero">
+    <img src="assets/logo.png" alt="BF Tráfego Pago" />
+    <span class="logo-name">BF <span>Tráfego Pago</span></span>
+  </a>
   <ul id="nav-menu">
+    <li><a href="#sobre">Sobre</a></li>
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#diferenciais">Diferenciais</a></li>
     <li><a href="#cases">Cases</a></li>
@@ -399,66 +591,37 @@
     </div>
   </div>
 
-  <!-- Dashboard mockup -->
+  <!-- BF Analytics — screenshot real -->
   <div class="hero-visual">
-    <div class="mock-card">
-      <div class="mock-header">
-        <div>
-          <span class="mock-title">Relatório Semanal</span>
-          <span class="mock-sub">12–18 Nov · Meta Ads + Google Ads</span>
-        </div>
-        <span class="mock-live"><span class="live-dot"></span>Ao vivo</span>
+    <div class="app-frame">
+      <div class="app-bar">
+        <div class="app-dots"><span></span><span></span><span></span></div>
+        <div class="app-bar-title"><em>BF</em> Analytics</div>
+        <div class="app-bar-live"><span class="live-dot"></span>Ao vivo</div>
       </div>
-
-      <div class="mock-metrics">
-        <div class="mock-metric">
-          <span class="mm-label">ROAS</span>
-          <span class="mm-value">4.8×</span>
-          <span class="mm-change mm-up">↑ 23%</span>
-        </div>
-        <div class="mock-metric">
-          <span class="mm-label">CPA</span>
-          <span class="mm-value">R$&nbsp;38</span>
-          <span class="mm-change mm-down">↓ 31%</span>
-        </div>
-        <div class="mock-metric">
-          <span class="mm-label">Conversões</span>
-          <span class="mm-value">312</span>
-          <span class="mm-change mm-up">↑ 47%</span>
-        </div>
-      </div>
-
-      <div class="mock-chart">
-        <span class="chart-lbl">Conversões por dia</span>
-        <div class="chart-bars">
-          <div class="bar-wrap"><div class="cbar" style="--h:52%;--d:.1s"></div><span class="bar-day">Seg</span></div>
-          <div class="bar-wrap"><div class="cbar" style="--h:38%;--d:.2s"></div><span class="bar-day">Ter</span></div>
-          <div class="bar-wrap"><div class="cbar" style="--h:70%;--d:.3s"></div><span class="bar-day">Qua</span></div>
-          <div class="bar-wrap"><div class="cbar hi" style="--h:88%;--d:.4s"></div><span class="bar-day">Qui</span></div>
-          <div class="bar-wrap"><div class="cbar" style="--h:63%;--d:.5s"></div><span class="bar-day">Sex</span></div>
-          <div class="bar-wrap"><div class="cbar" style="--h:44%;--d:.6s"></div><span class="bar-day">Sáb</span></div>
-          <div class="bar-wrap"><div class="cbar hi" style="--h:78%;--d:.7s"></div><span class="bar-day">Dom</span></div>
-        </div>
-      </div>
-
-      <div class="mock-footer">
-        <span class="mock-plat">Meta</span>
-        <span class="mock-plat">Google</span>
-        <span class="mock-plat">LinkedIn</span>
-        <span class="mock-ok"><i data-lucide="check-circle"></i> 4 pixels ativos</span>
+      <div class="app-screen">
+        <img src="assets/bf-analytics-cliente.png" alt="Dashboard BF Analytics" />
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="mock-card-sm">
-      <div class="mcs-icon"><i data-lucide="target"></i></div>
-      <div class="mcs-text">
-        <strong>Rastreamento configurado</strong>
-        <div class="mcs-pixels">
-          <span class="px-tag">Meta Pixel ✓</span>
-          <span class="px-tag">Google Tag ✓</span>
-          <span class="px-tag">GTM ✓</span>
-          <span class="px-tag">TikTok Pixel ✓</span>
-        </div>
+<!-- ── SOBRE ──────────────────────────────────── -->
+<section id="sobre">
+  <div class="sobre-wrap">
+    <img src="assets/bruna.jpeg" alt="Bruna Ribeiro" class="sobre-foto" />
+    <div class="sobre-content">
+      <div class="section-label">Quem sou eu</div>
+      <h2>Olá, sou a <span>Bruna</span></h2>
+      <p>Formada em Publicidade e Propaganda (2018), com mais de 5 anos de experiência em marketing digital. Já gerenciei mais de <strong style="color:var(--amber)">R$2.000.000 em verba anual</strong> para marcas de diferentes segmentos — com estratégia baseada em dados e atenção personalizada em cada etapa.</p>
+      <p>Atendo diretamente, sem intermediários. Do briefing ao relatório semanal, você sabe exatamente onde cada real do seu investimento está sendo aplicado.</p>
+      <div class="sobre-tags">
+        <span class="stag">Meta Ads</span>
+        <span class="stag">Google Ads</span>
+        <span class="stag">LinkedIn Ads</span>
+        <span class="stag">Sites & SEO</span>
+        <span class="stag">Google Apps Script</span>
+        <span class="stag">Analytics & GTM</span>
       </div>
     </div>
   </div>
@@ -586,14 +749,17 @@
         <span class="badge bt">Tráfego Pago</span>
       </div>
       <div class="case-body">
-        <h3>IDP — Instituto de Direito Público</h3>
-        <p>Gestão estratégica de campanhas para uma das principais instituições de ensino jurídico do país. Funil completo — do reconhecimento à matrícula — segmentado por perfil de aluno em três plataformas simultâneas.</p>
-        <div class="case-metrics">
-          <div class="metric"><strong>3 plataformas</strong><span>Meta · Google · LinkedIn</span></div>
-          <div class="metric"><strong>Pós + Extensão</strong><span>Múltiplos cursos</span></div>
-          <div class="metric"><strong>Funil completo</strong><span>Topo ao fechamento</span></div>
+        <div class="case-title">
+          <img src="assets/Clientes/agencia-power.png" alt="Agência Power" class="case-client-logo" />
+          <h3>Agência Power</h3>
         </div>
-        <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20IDP." target="_blank" class="case-btn">
+        <p>Parceria estratégica de tráfego pago com agência de marketing — gestão de campanhas para múltiplos clientes da agência, com resultados consistentes que fizeram os leads certos chegarem a cada negócio.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>Meta Ads</strong><span>Instagram + Facebook</span></div>
+          <div class="metric"><strong>Google Ads</strong><span>Busca + Display</span></div>
+          <div class="metric"><strong>Multi-cliente</strong><span>Parceria ativa</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20Agência%20Power." target="_blank" class="case-btn">
           <i data-lucide="message-circle"></i> Ver case completo
         </a>
       </div>
@@ -605,12 +771,15 @@
         <span class="badge bt">Tráfego Pago</span>
       </div>
       <div class="case-body">
-        <h3>Sítio Geranium</h3>
-        <p>Estratégia de tráfego para espaço campestre de eventos e hospedagem. Campanhas de reconhecimento de marca e conversão de reservas para casamentos, eventos corporativos e fins de semana.</p>
+        <div class="case-title">
+          <img src="assets/Clientes/sitio-geranium.jpeg" alt="Sítio Geranium" class="case-client-logo" />
+          <h3>Sítio Geranium</h3>
+        </div>
+        <p>Espaço multifacetado em Brasília com eventos, escola, loja de orgânicos e aulas de yoga. Gerencio todas as frentes com estratégias específicas para cada uma, expandindo o reconhecimento da marca para além dos eventos — hoje o público da região já associa o Sítio Geranium a todas as suas experiências.</p>
         <div class="case-metrics">
           <div class="metric"><strong>Meta Ads</strong><span>Instagram + Facebook</span></div>
           <div class="metric"><strong>Google Ads</strong><span>Busca + Display</span></div>
-          <div class="metric"><strong>Eventos + Hosp.</strong><span>2 frentes</span></div>
+          <div class="metric"><strong>4 frentes</strong><span>Eventos · Escola · Loja · Yoga</span></div>
         </div>
         <a href="https://wa.me/5561984901520?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20case%20Sítio%20Geranium." target="_blank" class="case-btn">
           <i data-lucide="message-circle"></i> Ver case completo
@@ -624,7 +793,10 @@
         <span class="badge bt">Tráfego Pago</span>
       </div>
       <div class="case-body">
-        <h3>Vert Café</h3>
+        <div class="case-title">
+          <img src="assets/Clientes/Vert-cafe.jpeg" alt="Vert Café" class="case-client-logo" />
+          <h3>Vert Café</h3>
+        </div>
         <p>Campanhas locais para cafeteria com foco em atrair público da região, aumentar o movimento na loja e construir comunidade em torno da marca no Instagram e Facebook.</p>
         <div class="case-metrics">
           <div class="metric"><strong>Meta Ads</strong><span>Instagram + Facebook</span></div>
@@ -639,12 +811,15 @@
 
     <!-- Sites -->
     <div class="case-card" data-cat="site">
-      <div class="cv cv-s">
-        <i data-lucide="globe" class="bg"></i>
+      <div class="cv-img">
+        <img src="assets/site-sleep-hoteis.png" alt="Hotel Salute" style="object-position:top center;" />
         <span class="badge bs">Site</span>
       </div>
       <div class="case-body">
-        <h3>Hotel Salute</h3>
+        <div class="case-title">
+          <img src="assets/Clientes/salute.png" alt="Hotel Salute" class="case-client-logo" />
+          <h3>Hotel Salute</h3>
+        </div>
         <p>Site para rede hoteleira em Taguatinga/DF com motor de reservas integrado, páginas dedicadas para empresas e mensalistas.</p>
         <div class="case-metrics">
           <div class="metric"><strong>4 páginas</strong><span>Site completo</span></div>
@@ -657,12 +832,15 @@
     </div>
 
     <div class="case-card" data-cat="site">
-      <div class="cv cv-s">
-        <i data-lucide="globe" class="bg"></i>
+      <div class="cv-img">
+        <img src="assets/site-hotel-salute.png" alt="Sleep Hotéis" style="object-position:top center;" />
         <span class="badge bs">Site</span>
       </div>
       <div class="case-body">
-        <h3>Sleep Hotéis</h3>
+        <div class="case-title">
+          <img src="assets/Clientes/sleep-hoteis.png" alt="Sleep Hotéis" class="case-client-logo" />
+          <h3>Sleep Hotéis</h3>
+        </div>
         <p>Site para rede hoteleira com foco em grupos — empresas, igrejas e excursões — e blog SEO para captação orgânica.</p>
         <div class="case-metrics">
           <div class="metric"><strong>6 páginas</strong><span>+ blog SEO</span></div>
@@ -676,8 +854,27 @@
 
     <!-- Automações -->
     <div class="case-card" data-cat="auto">
-      <div class="cv cv-a">
-        <i data-lucide="zap" class="bg"></i>
+      <div class="cv-img">
+        <img src="assets/bf-analytics-dashboard.png" alt="BF Analytics Dashboard" />
+        <span class="badge ba">Automação</span>
+      </div>
+      <div class="case-body">
+        <h3>BF Analytics — Dashboard de Resultados</h3>
+        <p>App web desenvolvido para gestão centralizada de múltiplas contas de Meta Ads, com dashboard em tempo real para o cliente acompanhar gastos, impressões, cliques e conversões — sem precisar entrar no Gerenciador de Anúncios.</p>
+        <div class="case-metrics">
+          <div class="metric"><strong>21 contas</strong><span>Meta Ads</span></div>
+          <div class="metric"><strong>R$11k+</strong><span>Gerenciados/mês</span></div>
+          <div class="metric"><strong>CPA R$26</strong><span>Média consolidada</span></div>
+        </div>
+        <a href="https://wa.me/5561984901520?text=Olá!%20Tenho%20interesse%20em%20uma%20demo%20do%20BF%20Analytics." target="_blank" class="case-btn">
+          <i data-lucide="message-circle"></i> Solicitar demo
+        </a>
+      </div>
+    </div>
+
+    <div class="case-card" data-cat="auto">
+      <div class="cv-img">
+        <img src="assets/planilha-midia-paga.png" alt="Automação Mídia Paga" class="blur-data" />
         <span class="badge ba">Automação</span>
       </div>
       <div class="case-body">
@@ -694,8 +891,8 @@
     </div>
 
     <div class="case-card" data-cat="auto">
-      <div class="cv cv-a">
-        <i data-lucide="zap" class="bg"></i>
+      <div class="cv-img">
+        <img src="assets/planilha-vale-transporte.png" alt="Planilha Vale Transporte" class="blur-data" />
         <span class="badge ba">Automação</span>
       </div>
       <div class="case-body">
@@ -712,8 +909,8 @@
     </div>
 
     <div class="case-card" data-cat="auto">
-      <div class="cv cv-a">
-        <i data-lucide="zap" class="bg"></i>
+      <div class="cv-img">
+        <img src="assets/planilha-premiacao.png" alt="Planilha de Premiação" class="blur-data" />
         <span class="badge ba">Automação</span>
       </div>
       <div class="case-body">
@@ -729,6 +926,25 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ── DEPOIMENTOS ────────────────────────────── -->
+<section id="depoimentos">
+  <div class="section-label">O que dizem sobre o meu trabalho</div>
+  <h2>Clientes que <span>falam por mim</span></h2>
+  <div class="dep-wrap">
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">Bruna, estou mandando essa mensagem para te agradecer pela nossa parceria! Desde que você começou com a gente, os clientes têm visto resultados incríveis! As campanhas estão dando "frutos" maravilhosos e as estratégias estão fazendo nossos clientes atingirem os leads certos. Obrigada pela paciência e dedicação!! Vamos juntas!</p>
+      <div class="dep-author">
+        <img src="assets/Clientes/agencia-power.png" alt="Agência Power" class="dep-logo" />
+        <div class="dep-info">
+          <strong>Agência Power</strong>
+          <span>Agência de Marketing Digital</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
